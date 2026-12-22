@@ -688,7 +688,8 @@ if (!isLocalHost) {
 }
 updateAuthUI();
 fetchCourses();
-if (!state.student && !new URLSearchParams(window.location.search).get('cert')) {
+const isLocalPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+if (!state.student && !isLocalPreview && !new URLSearchParams(window.location.search).get('cert')) {
   let prompted = false;
   const triggerAuth = () => {
     if (prompted || state.student) return;

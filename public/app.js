@@ -136,14 +136,7 @@ function renderCourses() {
   }).join('');
 }
 
-let pendingCourseId = null;
-
 window.openCourse = function(courseId) {
-  if (!state.student) {
-    pendingCourseId = courseId;
-    openAuthModal();
-    return;
-  }
   const course = state.courses.find(c => c.id === courseId);
   if (!course) return;
   state.activeCourse = course;
@@ -364,6 +357,7 @@ window.selectLesson = function(uIdx, lIdx) {
 };
 
 window.checkAnswer = function(btn, chosen, correct) {
+  if (!state.student) { openAuthModal(); return; }
   const siblings = btn.parentElement.querySelectorAll('.quiz-option');
   siblings.forEach(s => s.classList.remove('correct', 'wrong'));
   btn.classList.add(chosen === correct ? 'correct' : 'wrong');
@@ -570,6 +564,7 @@ async function loadStudents() {
 }
 
 window.openUnitTest = function(uIdx) {
+  if (!state.student) { openAuthModal(); return; }
   const c = state.activeCourse;
   const u = c?.units?.[uIdx];
   if (!u) return;

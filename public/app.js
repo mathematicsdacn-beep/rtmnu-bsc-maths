@@ -136,7 +136,14 @@ function renderCourses() {
   }).join('');
 }
 
+let pendingCourseId = null;
+
 window.openCourse = function(courseId) {
+  if (!state.student) {
+    pendingCourseId = courseId;
+    openAuthModal();
+    return;
+  }
   const course = state.courses.find(c => c.id === courseId);
   if (!course) return;
   state.activeCourse = course;
@@ -177,6 +184,9 @@ function renderPlayer() {
           </button>
         `;
       }).join('')}
+      <button class="btn btn-outline btn-sm" style="width:100%; margin-top:4px; font-size:12px;" onclick="openUnitTest(${uIdx})">
+        ${(state.student?.progress?.[c.id]?.unitCerts?.[u.id]) ? '🏆 View Unit Certificate' : '📝 Take Unit Test (50% Pass)'}
+      </button>
     </div>
   `).join('');
 
@@ -225,10 +235,10 @@ function renderPlayer() {
       </div>
     ` : ''}
     <div class="notes-box">${formatNotes(lesson.notes)}</div>
-    ${(state.activeCourse.id === 'bmt6t14' || /linear|vector|matrix|eigen|basis|rank/i.test(lesson.title)) ? `
+    ${((lesson.simulator?.type === 'matrix') || (!lesson.simulator && (state.activeCourse.id === 'bmt6t14' || /linear|vector|matrix|eigen|basis|rank/i.test(lesson.title)))) ? `
     <div class="card" style="margin-top:16px; background:#f8fafc;">
-      <h3 style="margin:0 0 8px;">Interactive Linear Transformation Simulator</h3>
-      <p class="muted" style="margin:0 0 10px;">See how a $2\\times 2$ matrix $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ transforms basis vectors $\\hat{i}$ (blue) and $\\hat{j}$ (green):</p>
+      <h3 style="margin:0 0 8px;">${lesson.simulator?.title || 'Interactive Linear Transformation Simulator'}</h3>
+      <p class="muted" style="margin:0 0 10px;">${lesson.simulator?.hint || 'See how a $2\\times 2$ matrix $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ transforms basis vectors $\\hat{i}$ (blue) and $\\hat{j}$ (green):'}</p>
       <div class="inline-form" style="margin-bottom:10px; align-items:center;">
         <label style="width:70px;">a <input type="number" id="matA" value="2" step="0.5" onchange="runMatrixSim()" /></label>
         <label style="width:70px;">b <input type="number" id="matB" value="1" step="0.5" onchange="runMatrixSim()" /></label>
@@ -281,8 +291,19 @@ window.runMatrixSim = function() {
     ctx.strokeStyle = color; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + x * s, cy - y * s); ctx.stroke();
   };
-  drawVec(a, c, '#0056d2'); // Transformed i-hat
-  drawVec(b, d, '#0f766e'); // Transformed j-hat
+  drawVec(a, c, '#0056d2'); // Transformed i-hat / v1
+  drawVec(b, d, '#0f766e'); // Transformed j-hat / v2
+  const det = a * d - b * c;
+  let info = document.getElementById('simInfo');
+  if (!info) {
+    info = document.createElement('p');
+    info.id = 'simInfo';
+    info.className = 'hint';
+    canvas.parentElement.appendChild(info);
+  }
+  info.textContent = Math.abs(det) < 1e-6
+    ? `det = 0 → Vectors are Linearly Dependent (collinear!)`
+    : `det = ${det.toFixed(2)} ≠ 0 → Vectors are Linearly Independent (span ℝ²)`;
 };
 
 window.setSim = function(expr, mode) {
@@ -442,6 +463,11 @@ $('#studentAuthForm').addEventListener('submit', async (e) => {
   updateAuthUI();
   closeAuthModal();
   renderCourses();
+  if (pendingCourseId) {
+    const cid = pendingCourseId;
+    pendingCourseId = null;
+    window.openCourse(cid);
+  }
 });
 
 // Admin Logic (Local-only, no login required)
@@ -541,6 +567,91 @@ async function loadStudents() {
       </tr>
     `;
   }).join('') || '<tr><td colspan="5">No students registered yet.</td></tr>';
+}
+
+window.openUnitTest = function(uIdx) {
+  const c = state.activeCourse;
+  const u = c?.units?.[uIdx];
+  if (!u) return;
+  const existingCert = state.student?.progress?.[c.id]?.unitCerts?.[u.id];
+  if (existingCert) {
+    renderCertificate(c, u, existingCert.score, existingCert.date);
+    return;
+  }
+  const questions = (u.lessons || []).flatMap(l => l.quiz || []);
+  const testQs = questions.length ? questions : [
+    { q: `Which statement best summarizes ${u.title} in ${c.title}?`, options: ['Core definitions & theorems apply to all valid elements', 'Only applies to empty sets', 'No axioms are required', 'None of the above'], answer: 0 },
+    { q: `To master ${u.title} for RTMNU exams, you should:`, options: ['Skip solved examples', 'Practice derivations & solved problems', 'Ignore definitions', 'Memorize without understanding'], answer: 1 }
+  ];
+  $('#playerContent').innerHTML = `
+    <h2>Unit Test: ${u.title}</h2>
+    <p class="muted">Minimum passing marks: <strong>50%</strong>. You can reattempt anytime after reviewing the lectures.</p>
+    <form id="unitTestForm" class="form-grid" style="margin-top:16px;">
+      ${testQs.map((q, i) => `
+        <div class="card" style="padding:14px;">
+          <p style="font-weight:600; margin:0 0 8px;">Q${i + 1}. ${q.q}</p>
+          ${q.options.map((opt, oi) => `
+            <label style="display:flex; align-items:center; gap:8px; font-weight:400; margin:4px 0; cursor:pointer;">
+              <input type="radio" name="uq_${i}" value="${oi}" required style="width:auto; min-height:auto;" />
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      `).join('')}
+      <button type="submit" class="btn btn-primary">Submit Unit Test</button>
+    </form>
+  `;
+  renderMath($('#playerContent'));
+  $('#unitTestForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let correct = 0;
+    testQs.forEach((q, i) => {
+      const chosen = document.querySelector(`input[name="uq_${i}"]:checked`)?.value;
+      if (Number(chosen) === q.answer) correct++;
+    });
+    const pct = Math.round((correct / testQs.length) * 100);
+    if (pct >= 50) {
+      const progress = state.student.progress || {};
+      if (!progress[c.id]) progress[c.id] = { completedLessons: [], quizScores: {}, unitCerts: {} };
+      if (!progress[c.id].unitCerts) progress[c.id].unitCerts = {};
+      const dateStr = new Date().toLocaleDateString();
+      progress[c.id].unitCerts[u.id] = { score: pct, date: dateStr };
+      await sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ progress, last_active: new Date().toISOString() })
+      });
+      state.student.progress = progress;
+      localStorage.setItem('rtmnu_student', JSON.stringify(state.student));
+      renderPlayer();
+      renderCertificate(c, u, pct, dateStr);
+    } else {
+      $('#playerContent').innerHTML = `
+        <div class="card" style="border-color:#fecaca; background:#fef2f2;">
+          <h2 style="color:#dc2626; margin-top:0;">Score: ${pct}% (Minimum 50% Required)</h2>
+          <p>Please review the unit lectures and try again.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="selectLesson(${uIdx}, 0)">Review Lectures</button>
+            <button class="btn btn-primary" onclick="openUnitTest(${uIdx})">Reattempt Unit Test</button>
+          </div>
+        </div>
+      `;
+    }
+  });
+};
+
+function renderCertificate(course, unit, score, dateStr) {
+  $('#playerContent').innerHTML = `
+    <div class="card" style="border:4px double #0056d2; padding:28px; text-align:center; background:#fff;">
+      <p style="font-size:12px; font-weight:800; letter-spacing:0.12em; color:#0056d2; text-transform:uppercase;">RTMNU BSc Mathematics Study Hub</p>
+      <h1 style="margin:8px 0; font-size:28px;">Certificate of Unit Completion</h1>
+      <p class="muted">This certifies that</p>
+      <h2 style="margin:6px 0; color:#0f172a;">${state.student.name}</h2>
+      <p class="muted" style="margin:0 0 14px;">${state.student.college}</p>
+      <p>has successfully completed <strong>${unit.title}</strong> of <strong>${course.code} — ${course.title}</strong> (${course.semester}) with a score of <strong>${score}%</strong>.</p>
+      <p class="muted" style="margin-top:18px;">Issued on ${dateStr}</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="window.print()">🖨 Print / Save Certificate PDF</button>
+    </div>
+  `;
 }
 
 // Init

@@ -219,6 +219,15 @@
         <label>College Name (RTMNU) *
           <input type="text" id="stuCollege" placeholder="e.g. Institute of Science, Nagpur" required data-testid="auth-college" />
         </label>
+        <label>Semester / Batch *
+          <select id="stuSemester" required data-testid="auth-semester">
+            <option value="Sem 2">Sem 2 (3-2-1)</option>
+            <option value="Sem 4 Major">Sem 4 Major</option>
+            <option value="Sem 4 Minor">Sem 4 Minor (Old)</option>
+            <option value="Sem 6 Major">Sem 6 Major</option>
+            <option value="Sem 6 Minor">Sem 6 Minor</option>
+          </select>
+        </label>
         <label>Mobile Number (10 digits) *
           <input type="tel" id="stuMobile" placeholder="e.g. 9876543210" pattern="[0-9]{10}" maxlength="10" required data-testid="auth-mobile" />
         </label>

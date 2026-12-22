@@ -455,6 +455,7 @@ $('#studentAuthForm').addEventListener('submit', async (e) => {
   $('#authError').textContent = '';
   const name = $('#stuName').value.trim();
   const college = $('#stuCollege').value.trim();
+  const semester = $('#stuSemester').value;
   const mobile = $('#stuMobile').value.replace(/\D/g, '');
   if (mobile.length < 10) {
     $('#authError').textContent = 'Please enter a valid 10-digit mobile number.';
@@ -463,7 +464,7 @@ $('#studentAuthForm').addEventListener('submit', async (e) => {
   const { ok, data } = await sbFetch('students?on_conflict=mobile', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-    body: JSON.stringify({ name, college, mobile, last_active: new Date().toISOString() })
+    body: JSON.stringify({ name, college, mobile, progress: { semester }, last_active: new Date().toISOString() })
   });
   if (!ok || !Array.isArray(data) || !data[0]) {
     $('#authError').textContent = 'Could not sign in. Please try again.';

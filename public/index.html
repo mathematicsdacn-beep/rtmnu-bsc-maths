@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTMNU BSc Mathematics Study Hub | Free Online Courses for Sem 2, Sem 4 &amp; Sem 6</title>
+  <meta name="description" content="Free interactive BSc Mathematics Study Hub for RTMNU (Rashtrasant Tukadoji Maharaj Nagpur University) students. Master Sem 2 (3-2-1 Pattern), Sem 4, and Sem 6 NEP-2020 syllabus with notes, quizzes, and progress tracking." />
+  <meta name="keywords" content="RTMNU BSc Mathematics, Nagpur University BSc Maths, BSc Sem 2 Mathematics, BSc Sem 4 Mathematical Methods, BSc Sem 4 Sequence and Series, BSc Sem 6 Complex Analysis, BSc Sem 6 Linear Algebra, NEP 2020 BSc Maths, 3-2-1 scheme RTMNU, free online BSc Maths courses, exambhai" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="RTMNU BSc Mathematics Study Hub — Free Online Courses" />
+  <meta property="og:description" content="Interactive Study Hub for RTMNU BSc Mathematics Sem 2, Sem 4, and Sem 6 students. Free signup, unit-wise notes, quizzes, and progress tracking." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "RTMNU BSc Mathematics Study Hub",
+    "description": "Free interactive online study hub for Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU) BSc Mathematics Semester 2, Semester 4, and Semester 6 students.",
+    "educationalCredentialAwarded": "B.Sc. Mathematics (NEP-2020 / 3-2-1 Pattern)"
+  }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#/" class="brand" data-testid="brand-logo">
+        <span class="brand-badge">∑</span>
+        <div>
+          <span class="brand-title">RTMNU Maths Hub</span>
+          <span class="brand-sub">BSc Study Portal</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="hub" data-testid="nav-hub">Study Hub</button>
+        <button class="btn btn-primary btn-sm" id="authBtn" data-testid="nav-auth">Free Sign Up / In</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- STUDY HUB VIEW -->
+    <section id="hubView" class="view active">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="pill-tag">100% Free for RTMNU BSc Students • NEP-2020 &amp; 3-2-1 Scheme</span>
+            <h1>Master RTMNU BSc Mathematics — Anytime, Anywhere</h1>
+            <p>
+              Interactive online courses for <strong>BSc Semester 2, Semester 4, and Semester 6</strong> Mathematics.
+              Study Differential &amp; Integral Calculus, Laplace &amp; Fourier Methods, Sequence &amp; Series, Complex Analysis, and Linear Algebra with unit-wise notes, practice quizzes, and live progress tracking.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroStartBtn" data-testid="hero-cta">Start Learning Free</button>
+              <a href="#coursesSection" class="btn btn-outline">Browse Syllabus Courses</a>
+            </div>
+          </div>
+          <div class="hero-stats" id="studentSummaryCard">
+            <div class="stat-box">
+              <span class="stat-num" id="statCoursesCount">7</span>
+              <span class="stat-label">RTMNU Courses</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">Sem 2, 4, 6</span>
+              <span class="stat-label">NEP-2020 &amp; 3-2-1</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">Free</span>
+              <span class="stat-label">Holiday &amp; Term Access</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="coursesSection" class="container section">
+        <div class="filter-bar">
+          <div class="sem-pills" role="tablist" aria-label="Filter by semester">
+            <button class="sem-pill active" data-sem="All" data-testid="filter-all">All Batches</button>
+            <button class="sem-pill" data-sem="Sem 2" data-testid="filter-sem2">Sem 2 (3-2-1)</button>
+            <button class="sem-pill" data-sem="Sem 4" data-testid="filter-sem4">Sem 4 Major</button>
+            <button class="sem-pill" data-sem="Sem 4 Minor" data-testid="filter-sem4-minor">Sem 4 Minor (Old)</button>
+            <button class="sem-pill" data-sem="Sem 6" data-testid="filter-sem6">Sem 6 Major</button>
+            <button class="sem-pill" data-sem="Sem 6 Minor" data-testid="filter-sem6-minor">Sem 6 Minor</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="courseSearch" placeholder="Search course, code (e.g. BMT4T07) or topic..." aria-label="Search courses" data-testid="course-search" />
+          </div>
+        </div>
+
+        <div id="coursesGrid" class="courses-grid" data-testid="courses-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+    </section>
+
+    <!-- COURSE PLAYER VIEW -->
+    <section id="playerView" class="view">
+      <div class="container section">
+        <button class="btn btn-outline btn-sm back-btn" id="backToHubBtn" data-testid="back-to-hub">← Back to Study Hub</button>
+        <div class="player-header" id="playerHeader"></div>
+        <div class="player-layout">
+          <aside class="player-sidebar" id="playerSidebar" data-testid="player-sidebar"></aside>
+          <article class="player-content" id="playerContent" data-testid="player-content"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACULTY ADMIN VIEW -->
+    <section id="adminView" class="view">
+      <div class="container section">
+        <div id="adminDashboard">
+          <div class="admin-top">
+            <div>
+              <h2>Study Hub Faculty Admin</h2>
+              <p class="muted">Populate courses quickly for Sem 2, Sem 4, and Sem 6 &amp; monitor student progress (Local Only).</p>
+            </div>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="sem-pill active" data-admin-tab="builder" data-testid="admin-tab-builder">Interactive Study Hub</button>
+            <button class="sem-pill" data-admin-tab="students" data-testid="admin-tab-users">Users (<span id="studentCountBadge">0</span>)</button>
+          </div>
+
+          <div id="adminBuilderTab" class="admin-panel">
+            <form id="courseBuilderForm" class="card form-grid" data-testid="course-builder-form">
+              <h3>Add / Update Course</h3>
+              <div class="grid-2">
+                <label>Course Code *
+                  <input type="text" id="cbCode" placeholder="e.g. BMT4T07" required data-testid="cb-code" />
+                </label>
+                <label>Semester *
+                  <select id="cbSemester" required data-testid="cb-semester">
+                    <option value="Sem 2">Sem 2</option>
+                    <option value="Sem 4">Sem 4</option>
+                    <option value="Sem 6">Sem 6</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid-2">
+                <label>Course Title *
+                  <input type="text" id="cbTitle" placeholder="e.g. Mathematical Methods" required data-testid="cb-title" />
+                </label>
+                <label>Scheme / Pattern
+                  <input type="text" id="cbScheme" value="NEP-2020" data-testid="cb-scheme" />
+                </label>
+              </div>
+              <label>Short Description / SEO Subtitle
+                <input type="text" id="cbSubtitle" placeholder="Brief overview of topics covered..." data-testid="cb-subtitle" />
+              </label>
+              <div class="grid-2">
+                <label>Unit Title
+                  <input type="text" id="cbUnitTitle" placeholder="e.g. Unit I: Laplace Transforms" required data-testid="cb-unit-title" />
+                </label>
+                <label>Lesson Title
+                  <input type="text" id="cbLessonTitle" placeholder="e.g. Standard Laplace Transforms" required data-testid="cb-lesson-title" />
+                </label>
+              </div>
+              <div class="grid-2">
+                <label>Duration
+                  <input type="text" id="cbDuration" value="20 min" data-testid="cb-duration" />
+                </label>
+                <label>Video URL (YouTube/Drive optional)
+                  <input type="url" id="cbVideoUrl" placeholder="https://..." data-testid="cb-video-url" />
+                </label>
+              </div>
+              <label>Study Notes / Formulas
+                <textarea id="cbNotes" rows="4" placeholder="Write key definitions, theorems, and solved examples..." required data-testid="cb-notes"></textarea>
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="cbAutoPost" checked style="width:auto; min-height:auto;" data-testid="cb-auto-post" />
+                <span>Auto-Post announcement to respective Google Classroom (via open Chrome CDP)</span>
+              </label>
+              <button type="submit" class="btn btn-primary" data-testid="cb-submit">Save Course to Study Hub</button>
+              <p class="hint" id="cbStatus"></p>
+            </form>
+          </div>
+
+          <div id="adminStudentsTab" class="admin-panel hidden">
+            <div class="card">
+              <h3>Registered Students &amp; Progress</h3>
+              <div class="table-wrap">
+                <table class="students-table" data-testid="students-table">
+                  <thead>
+                    <tr>
+                      <th>Student Name</th>
+                      <th>College</th>
+                      <th>Mobile</th>
+                      <th>Lessons Completed</th>
+                      <th>Last Active</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FREE SIGNUP / SIGNIN MODAL -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" id="authBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="authCloseBtn" aria-label="Close">&times;</button>
+      <h2 id="authModalTitle">Free Student Access</h2>
+      <p class="muted">Sign up or sign in for free to track your RTMNU BSc Mathematics progress across devices.</p>
+      <form id="studentAuthForm" class="form-grid" data-testid="student-auth-form">
+        <label>Full Name *
+          <input type="text" id="stuName" placeholder="e.g. Aarav Deshmukh" required data-testid="auth-name" />
+        </label>
+        <label>College Name (RTMNU) *
+          <input type="text" id="stuCollege" placeholder="e.g. Institute of Science, Nagpur" required data-testid="auth-college" />
+        </label>
+        <label>Mobile Number (10 digits) *
+          <input type="tel" id="stuMobile" placeholder="e.g. 9876543210" pattern="[0-9]{10}" maxlength="10" required data-testid="auth-mobile" />
+        </label>
+        <button type="submit" class="btn btn-primary" data-testid="auth-submit">Continue to Study Hub (Free)</button>
+        <p class="hint" id="authError"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>RTMNU BSc Mathematics Study Hub</strong> — Free Online Courses for Sem 2, Sem 4 &amp; Sem 6 (NEP-2020 &amp; 3-2-1 Pattern).</p>
+      <p class="muted">Inspired by Coursera &amp; exambhai.com • Mobile-Optimized Learning</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

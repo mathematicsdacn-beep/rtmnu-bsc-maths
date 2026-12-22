@@ -1,0 +1,14 @@
+# Secrets & Local Environment
+.env
+.env.local
+.env*.local
+
+# Dependencies & Local Data
+node_modules/
+data/db.json
+
+# Local-Only Admin & Backend (never push to public GitHub Pages)
+admin/
+server.js
+scripts/
+

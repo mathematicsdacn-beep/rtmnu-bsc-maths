@@ -47,6 +47,7 @@ function formatNotes(text) {
   if (!text) return 'Study notes will be updated soon.';
   return text
     .replace(/^```markdown\s*/i, '').replace(/```\s*$/i, '')
+    .replace(/^#### (.*)$/gm, '<h5 style="margin:12px 0 4px;color:#0f172a;font-size:15px;">$1</h5>')
     .replace(/^### (.*)$/gm, '<h4 style="margin:14px 0 6px;color:#0f172a;">$1</h4>')
     .replace(/^## (.*)$/gm, '<h3 style="margin:16px 0 8px;color:#0056d2;">$1</h3>')
     .replace(/^# (.*)$/gm, '<h2 style="margin:18px 0 8px;color:#0056d2;">$1</h2>')

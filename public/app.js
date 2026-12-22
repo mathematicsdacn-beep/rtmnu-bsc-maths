@@ -15,11 +15,21 @@ async function sbFetch(path, options = {}) {
   return { ok: res.ok, data: text ? JSON.parse(text) : null };
 }
 
+function setStudentCookie(stu) {
+  document.cookie = `rtmnu_student=${encodeURIComponent(JSON.stringify(stu))}; max-age=2592000; path=/; SameSite=Lax`;
+}
+
+function getStudentCookie() {
+  const m = document.cookie.match(/(?:^|;\s*)rtmnu_student=([^;]+)/);
+  if (!m) return null;
+  try { return JSON.parse(decodeURIComponent(m[1])); } catch { return null; }
+}
+
 const state = {
   courses: [],
   semester: 'All',
   search: '',
-  student: JSON.parse(localStorage.getItem('rtmnu_student') || 'null'),
+  student: getStudentCookie() || JSON.parse(localStorage.getItem('rtmnu_student') || 'null'),
   adminPasscode: sessionStorage.getItem('rtmnu_admin_code') || '',
   activeCourse: null,
   activeUnitIdx: 0,
@@ -453,6 +463,7 @@ $('#studentAuthForm').addEventListener('submit', async (e) => {
     return;
   }
   state.student = data[0];
+  setStudentCookie(state.student);
   localStorage.setItem('rtmnu_student', JSON.stringify(state.student));
   updateAuthUI();
   closeAuthModal();
@@ -675,6 +686,16 @@ if (!isLocalHost) {
 }
 updateAuthUI();
 fetchCourses();
+if (!state.student && !new URLSearchParams(window.location.search).get('cert')) {
+  let prompted = false;
+  const triggerAuth = () => {
+    if (prompted || state.student) return;
+    prompted = true;
+    openAuthModal();
+  };
+  setTimeout(triggerAuth, 3000);
+  document.addEventListener('click', triggerAuth, { once: true });
+}
 const certParam = new URLSearchParams(window.location.search).get('cert');
 if (certParam) {
   try {

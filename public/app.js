@@ -464,7 +464,7 @@ $('#studentAuthForm').addEventListener('submit', async (e) => {
   const { ok, data } = await sbFetch('students?on_conflict=mobile', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-    body: JSON.stringify({ name, college, mobile, progress: { semester }, last_active: new Date().toISOString() })
+    body: JSON.stringify({ name, college, mobile, progress: { ...(state.student?.progress || {}), semester, flagged: false }, last_active: new Date().toISOString() })
   });
   if (!ok || !Array.isArray(data) || !data[0]) {
     $('#authError').textContent = 'Could not sign in. Please try again.';
@@ -630,7 +630,17 @@ window.openUnitTest = function(uIdx) {
       if (!progress[c.id].unitCerts) progress[c.id].unitCerts = {};
       const dateStr = new Date().toLocaleDateString();
       progress[c.id].unitCerts[u.id] = { score: pct, date: dateStr };
-      await sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}`, {
+      const { data: fresh } = await sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}&select=progress`);
+  if (fresh && fresh[0]?.progress?.flagged) {
+    state.student = null;
+    document.cookie = 'rtmnu_student=; max-age=0; path=/';
+    localStorage.removeItem('rtmnu_student');
+    updateAuthUI();
+    $('#authError').textContent = 'Your account was flagged for an invalid name. Please enter your real Full Name.';
+    openAuthModal();
+    return;
+  }
+  await sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}`, {
         method: 'PATCH',
         body: JSON.stringify({ progress, last_active: new Date().toISOString() })
       });
@@ -699,6 +709,16 @@ setInterval(async () => {
   state.student.progress = progress;
   setStudentCookie(state.student);
   localStorage.setItem('rtmnu_student', JSON.stringify(state.student));
+  const { data: fresh } = await sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}&select=progress`);
+  if (fresh && fresh[0]?.progress?.flagged) {
+    state.student = null;
+    document.cookie = 'rtmnu_student=; max-age=0; path=/';
+    localStorage.removeItem('rtmnu_student');
+    updateAuthUI();
+    $('#authError').textContent = 'Your account was flagged for an invalid name. Please enter your real Full Name.';
+    openAuthModal();
+    return;
+  }
   await sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}`, {
     method: 'PATCH',
     body: JSON.stringify({ progress, last_active: new Date().toISOString() })

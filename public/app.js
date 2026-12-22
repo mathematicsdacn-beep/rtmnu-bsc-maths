@@ -402,6 +402,7 @@ window.toggleComplete = async function(lessonKey, completed) {
 
 function openAuthModal() {
   $('#authModal').classList.remove('hidden');
+  $('#authCloseBtn').style.display = state.student ? 'block' : 'none';
   if (state.student) {
     $('#stuName').value = state.student.name || '';
     $('#stuCollege').value = state.student.college || '';
@@ -410,6 +411,7 @@ function openAuthModal() {
 }
 
 function closeAuthModal() {
+  if (!state.student) return;
   $('#authModal').classList.add('hidden');
 }
 

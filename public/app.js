@@ -639,20 +639,38 @@ window.openUnitTest = function(uIdx) {
   });
 };
 
-function renderCertificate(course, unit, score, dateStr) {
+function renderCertificate(course, unit, score, dateStr, customStudent) {
+  const stu = customStudent || state.student;
+  const certPayload = btoa(unescape(encodeURIComponent(JSON.stringify({
+    name: stu.name, college: stu.college, code: course.code, title: course.title,
+    semester: course.semester, unit: unit.title, score, date: dateStr
+  }))));
+  const shareUrl = `${window.location.origin}${window.location.pathname}?cert=${certPayload}`;
   $('#playerContent').innerHTML = `
     <div class="card" style="border:4px double #0056d2; padding:28px; text-align:center; background:#fff;">
       <p style="font-size:12px; font-weight:800; letter-spacing:0.12em; color:#0056d2; text-transform:uppercase;">RTMNU BSc Mathematics Study Hub</p>
       <h1 style="margin:8px 0; font-size:28px;">Certificate of Unit Completion</h1>
       <p class="muted">This certifies that</p>
-      <h2 style="margin:6px 0; color:#0f172a;">${state.student.name}</h2>
-      <p class="muted" style="margin:0 0 14px;">${state.student.college}</p>
+      <h2 style="margin:6px 0; color:#0f172a;">${stu.name}</h2>
+      <p class="muted" style="margin:0 0 14px;">${stu.college}</p>
       <p>has successfully completed <strong>${unit.title}</strong> of <strong>${course.code} — ${course.title}</strong> (${course.semester}) with a score of <strong>${score}%</strong>.</p>
       <p class="muted" style="margin-top:18px;">Issued on ${dateStr}</p>
-      <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="window.print()">🖨 Print / Save Certificate PDF</button>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 Print / Save PDF</button>
+        <button class="btn btn-outline btn-sm" onclick="shareCert('${shareUrl}', '${stu.name}', '${unit.title}')">🔗 Share Certificate</button>
+      </div>
     </div>
   `;
 }
+
+window.shareCert = async function(url, name, unitTitle) {
+  const text = `I earned a Certificate for ${unitTitle} on RTMNU BSc Mathematics Study Hub!`;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'RTMNU Maths Certificate', text, url }); return; } catch {}
+  }
+  await navigator.clipboard.writeText(url);
+  alert('Shareable certificate link copied to clipboard!');
+};
 
 // Init
 const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -662,6 +680,15 @@ if (!isLocalHost) {
 }
 updateAuthUI();
 fetchCourses();
+const certParam = new URLSearchParams(window.location.search).get('cert');
+if (certParam) {
+  try {
+    const d = JSON.parse(decodeURIComponent(escape(atob(certParam))));
+    showView('playerView');
+    $('#playerSidebar').style.display = 'none';
+    renderCertificate({ code: d.code, title: d.title, semester: d.semester }, { title: d.unit }, d.score, d.date, { name: d.name, college: d.college });
+  } catch {}
+}
 if (window.location.pathname === '/admin' && isLocalHost) {
   showView('adminView');
   loadStudents();

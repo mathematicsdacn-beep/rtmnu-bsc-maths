@@ -238,7 +238,12 @@ function renderPlayer() {
       </div>
     ` : ''}
     <div class="notes-box">${formatNotes(lesson.notes)}</div>
-    ${((lesson.simulator?.type === 'matrix') || (!lesson.simulator && (state.activeCourse.id === 'bmt6t14' || /linear|vector|matrix|eigen|basis|rank/i.test(lesson.title)))) ? `
+    ${lesson.simulator?.html ? `
+    <div class="card" style="margin-top:16px; background:#f8fafc;">
+      <h3 style="margin:0 0 8px;">${lesson.simulator.title || 'Interactive Concept Simulator'}</h3>
+      <p class="muted" style="margin:0 0 10px;">${lesson.simulator.hint || ''}</p>
+      <iframe sandbox="allow-scripts" style="width:100%; height:320px; border:1px solid #e5e7eb; border-radius:8px; background:#fff;" srcdoc="${lesson.simulator.html.replace(/"/g, '&quot;')}"></iframe>
+    </div>` : ((lesson.simulator?.type === 'matrix') || (!lesson.simulator && (state.activeCourse.id === 'bmt6t14' || /linear|vector|matrix|eigen|basis|rank/i.test(lesson.title)))) ? `
     <div class="card" style="margin-top:16px; background:#f8fafc;">
       <h3 style="margin:0 0 8px;">${lesson.simulator?.title || 'Interactive Linear Transformation Simulator'}</h3>
       <p class="muted" style="margin:0 0 10px;">${lesson.simulator?.hint || 'See how a $2\\times 2$ matrix $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ transforms basis vectors $\\hat{i}$ (blue) and $\\hat{j}$ (green):'}</p>

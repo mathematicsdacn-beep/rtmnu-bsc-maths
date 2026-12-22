@@ -685,6 +685,25 @@ window.shareCert = async function(url, name, unitTitle) {
   alert('Shareable certificate link copied to clipboard!');
 };
 
+// Track time spent & current topic every 30s for signed-in students
+setInterval(async () => {
+  if (!state.student) return;
+  const progress = state.student.progress || {};
+  progress.timeSpentSeconds = (progress.timeSpentSeconds || 0) + 30;
+  if (state.activeCourse) {
+    const u = state.activeCourse.units?.[state.activeUnitIdx];
+    const l = u?.lessons?.[state.activeLessonIdx];
+    if (l) progress.lastTopic = `${state.activeCourse.code}: ${l.title}`;
+  }
+  state.student.progress = progress;
+  setStudentCookie(state.student);
+  localStorage.setItem('rtmnu_student', JSON.stringify(state.student));
+  await sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ progress, last_active: new Date().toISOString() })
+  });
+}, 30000);
+
 // Init
 const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 if (!isLocalHost) {

@@ -212,6 +212,21 @@ function renderPlayer() {
     return url;
   }
   const embedUrl = toEmbedUrl(lesson.videoUrl);
+  if (embedUrl && state.student) {
+    const progress = state.student.progress || {};
+    if (!Array.isArray(progress.videosWatched)) progress.videosWatched = [];
+    const vKey = `${state.activeCourse.id}:${lessonKey}`;
+    if (!progress.videosWatched.includes(vKey)) {
+      progress.videosWatched.push(vKey);
+      state.student.progress = progress;
+      setStudentCookie(state.student);
+      localStorage.setItem('rtmnu_student', JSON.stringify(state.student));
+      sbFetch(`students?mobile=eq.${encodeURIComponent(state.student.mobile)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ progress, last_active: new Date().toISOString() })
+      });
+    }
+  }
 
   $('#playerContent').innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">

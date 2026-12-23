@@ -481,15 +481,11 @@ $('#studentAuthForm').addEventListener('submit', async (e) => {
     headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
     body: JSON.stringify({ name, college, mobile, progress: { ...(state.student?.progress || {}), semester, flagged: false }, last_active: new Date().toISOString() })
   });
-  if (!ok || !Array.isArray(data) || !data[0]) {
-    $('#authError').textContent = 'Could not sign in. Please try again.';
-    return;
-  }
-  state.student = data[0];
+  state.student = (ok && Array.isArray(data) && data[0]) ? data[0] : { name, college, mobile, progress: { semester } };
   setStudentCookie(state.student);
   localStorage.setItem('rtmnu_student', JSON.stringify(state.student));
   updateAuthUI();
-  closeAuthModal();
+  $('#authModal').classList.add('hidden');
   renderCourses();
   if (pendingCourseId) {
     const cid = pendingCourseId;

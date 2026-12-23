@@ -701,6 +701,9 @@ setInterval(async () => {
   if (!state.student) return;
   const progress = state.student.progress || {};
   progress.timeSpentSeconds = (progress.timeSpentSeconds || 0) + 30;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  if (!progress.dailyLog) progress.dailyLog = {};
+  progress.dailyLog[todayKey] = (progress.dailyLog[todayKey] || 0) + 30;
   if (state.activeCourse) {
     const u = state.activeCourse.units?.[state.activeUnitIdx];
     const l = u?.lessons?.[state.activeLessonIdx];

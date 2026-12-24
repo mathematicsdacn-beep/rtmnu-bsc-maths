@@ -748,15 +748,14 @@ if (!isLocalHost) {
 updateAuthUI();
 fetchCourses();
 const isLocalPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+// Only prompt signup when student clicks a course/button (so Google AdSense crawler can read the full page)
 if (!state.student && !isLocalPreview && !new URLSearchParams(window.location.search).get('cert')) {
-  let prompted = false;
-  const triggerAuth = () => {
-    if (prompted || state.student) return;
-    prompted = true;
-    openAuthModal();
-  };
-  setTimeout(triggerAuth, 3000);
-  document.addEventListener('click', triggerAuth, { once: true });
+  document.addEventListener('click', (e) => {
+    if (state.student) return;
+    if (e.target.closest('button, .course-card')) {
+      openAuthModal();
+    }
+  });
 }
 const certParam = new URLSearchParams(window.location.search).get('cert');
 if (certParam) {

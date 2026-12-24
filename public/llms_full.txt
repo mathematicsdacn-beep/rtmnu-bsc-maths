@@ -1,0 +1,21 @@
+# ExamXPrep.in — Complete RTMNU BSc Mathematics Course & Syllabus Map
+
+Target Keywords: RTMNU BSc Mathematics, Nagpur University BSc Maths, RTMNU Maths Notes, BSc Sem 2 Mathematics 3-2-1 Pattern, BSc Sem 4 Mathematical Methods, Sequence and Series, BSc Sem 6 Complex Analysis, Linear Algebra, Special Theory of Relativity, RTMNU Minor Mathematics Old Course, BSc Maths Solved Papers PDF.
+
+## Semester 2 (NEP-2020 3-2-1 Pattern)
+- **BMT2DSC02T — Differential & Integral Calculus**: Limits, Continuity, Differentiability, Rolle's & Lagrange's Mean Value Theorems, Successive Differentiation, Leibnitz Theorem, Reduction Formulae, Beta & Gamma Functions.
+- **BMT2SEC02P — Financial Mathematics**: Simple & Compound Interest, Effective Annual Rate, Annuities, Sinking Funds, Amortization, Bonds, Depreciation, NPV & IRR.
+
+## Semester 4 Major (NEP-2020)
+- **BMT4T07 — Mathematical Methods (Laplace & Fourier)**: Laplace Transforms, Shifting Properties, Change of Scale, Derivatives & Integrals, Periodic/Dirac Delta Functions, Inverse Laplace, Convolution Theorem, Solving ODEs, Fourier Series (Period 2pi, 2L, Half-Range), Fourier Transforms & Parseval's Identity.
+- **BMT4T08 — Sequence and Series**: Limit of a Sequence, Convergent/Divergent/Bounded Sequences, Monotone & Cauchy Sequences, Limit Superior & Inferior, Infinite Series, Comparison Test, p-Series, Cauchy's Root Test, D'Alembert's Ratio Test, Alternating Series & Leibnitz Test, Absolute & Conditional Convergence.
+
+## Semester 4 Minor (Old Course)
+- **BMT2T03 — Integral Calculus & Ordinary Differential Equations**: Reduction Formulae, Beta & Gamma Functions, Exact ODEs, Integrating Factors, Linear & Bernoulli Equations, Complementary Function & Particular Integral, Variation of Parameters.
+- **BMT2T04 — Vector Analysis**: Scalar & Vector Triple Products, Gradient, Directional Derivative, Divergence, Curl, Solenoidal & Irrotational Fields, Line/Surface/Volume Integrals, Gauss Divergence Theorem, Stokes & Green's Theorems.
+
+## Semester 6 Major & Minor (NEP-2020)
+- **BMT6T13 — Complex Analysis**: Analytic Functions, Cauchy-Riemann Equations, Harmonic Functions, Milne-Thomson Method, Cauchy-Goursat Theorem, Cauchy Integral Formula, Taylor & Laurent Series, Singularities, Residue Theorem.
+- **BMT6T14 — Linear Algebra**: Vector Spaces, Subspaces, Linear Dependence & Independence, Basis & Dimension, Linear Transformations, Rank-Nullity Theorem, Eigenvalues & Eigenvectors, Cayley-Hamilton Theorem, Diagonalization, Inner Product Spaces, Gram-Schmidt Orthogonalization.
+- **BMT6T15 — Special Theory of Relativity**: Inertial Frames, Michelson-Morley Experiment, Lorentz Transformations, Length Contraction, Time Dilation, Relativistic Velocity Addition, Mass-Energy Equivalence (E=mc^2), Minkowski Space-Time & Four-Vectors.
+- **BMT4T07 (Minor 7) — Mathematical Methods (Minor)**: Laplace Transforms, Inverse Laplace, Fourier Series, Fourier Sine & Cosine Transforms.

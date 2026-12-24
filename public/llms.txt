@@ -1,0 +1,10 @@
+# ExamXPrep.in — RTMNU BSc Mathematics Study Hub
+
+> Free interactive online courses, unit-wise KaTeX lecture notes, solved RTMNU exam problems, interactive math simulators, and unit completion certificates for Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU) BSc Mathematics students.
+
+- Main Study Hub: https://examxprep.in/
+- About: https://examxprep.in/about.html
+- Privacy Policy: https://examxprep.in/privacy.html
+- Contact: https://examxprep.in/contact.html
+- Full Course & SEO Map: https://examxprep.in/llms_full.txt
+- Sitemap: https://examxprep.in/sitemap.xml
